@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adding Blogs | إضافة المقالات</title>
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="assets/DataTables/datatables.min.css">
+  <!-- fontawesome CSS -->
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <!-- bootstrap CSS -->
+  <link rel="stylesheet" href="/assets/css/bootstrap.css">
+  <!-- select2 org -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+  <!-- ckeditor 5 -->
+  <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/48.2.0/ckeditor5.css">
+  <!-- custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <!-- dashboard CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    .ck-editor__editable {
+      min-height: 250px !important;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div id="loader" class="loader"></div>
+  <!-- main-wrapper -->
+  <div class="main-wrapper">
+    <!-- start header -->
+    <nav class="fixed-top">
+      <header class="header d-flex align-items-center justify-content-between py-2 px-3">
+
+
+        <div class="right-header d-flex justify-content-between align-items-center gap-3 text-nowrap">
+          <div class="logo d-none d-md-block">
+            <a href="index.html">
+              <img src="/assets/img/Logo/FAL-2.png" alt="logo">
+            </a>
+            <span class="das-name">لوحــة تحـكم بالمتجر</span>
+          </div>
+          <div class="px-3">
+            <a href="#"><i class="fa-solid fa-chart-bar" id="sidebar-toggle"></i></a>
+          </div>
+
+          <form action="" class="header-search d-none d-md-block">
+            <input type="text" placeholder="ابحث باسم المنتج مثل ستارة" class="form-control">
+            <!-- <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button> -->
+          </form>
+        </div>
+
+
+
+
+        <div class="left-header d-flex align-items-center gap-3 px-3">
+          <div class="icons fs-4 d-flex gap-3">
+            <a href="#" class="position-relative comment"><i class="fa-regular fa-comment"></i></a>
+            <a href="#" class="position-relative envelope"><i class="fa-regular fa-envelope"></i></a>
+            <a href="#" class="position-relative bell"><i class="fa-regular fa-bell"></i></a>
+            <a href="#" class="position-relative heart"><i class="fa-regular fa-heart"></i></a>
+          </div>
+
+          <div class="avatar">
+            <img class="img-fluid" src="/assets/img/avatar (2).png" alt="avatar">
+          </div>
+          <a href="#users-online" data-bs-toggle="offcanvas"><i class="fa-solid fa-bars-staggered"></i></a>
+        </div>
+      </header>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+      <div class="profile d-flex flex-column align-items-center text-center ">
+        <img class="mt-3" width="90" src="/assets/img/avatar (2).png" alt="avatar">
+        <h3 id="admin-name">محمد علي</h3>
+        <span id="admin-role">مدير المتجر</span>
+      </div>
+
+      <ul class="ul-sidebar gap-2 d-inline-flex flex-column mt-4">
+        <li class="active"><a href="index.html"><i class="fa-solid fa-house-user fs-5 me-3"></i>الصفحة الرئيسية</a></li>
+        <li><a href="products.html"><i class="fa-solid fa-box fs-5 me-3"></i>المنتجـات</a></li>
+        <li><a href="blog.html"><i class="fa-solid fa-blog fs-5 me-3"></i>المــدونة</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-chart-line fs-5 me-3"></i>التقــاريــر</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-cog fs-5 me-3"></i>الإعــدادات</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-users fs-5 me-3"></i>المستخدمون</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-picture-in-picture fs-5 me-3"></i>الصور</a></li>
+
+
+
+
+      </ul>
+
+    </div>
+    <div class="content p-3" id="content">
+      <div class="inner-content">
+        <div class="container-fluid">
+          <!-- Start Addmin New Blog -->
+          <h3 class="my-2">إضافة مقال جديد</h3>
+          <div class="row">
+            <div class="col">
+
+              <div class="card card-products shadow-sm border-0 p-3">
+
+                <form action="">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <label for="bolg-name" class="form-label">اسم المقال</label>
+                      <input type="text" id="blog-name" placeholder="أدخل اسم المقال" class="form-control" required>
+                      <div id="blog-nameHelp" class="form-text">اكتب اسم المقال بشكل مختصر</div>
+                      <div class="invalid-feedback">يرجى كتابة اسم المقال.</div>
+                      <div class="valid-feedback">المدخلات صحيحة</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="blog-slug" class="form-label">رابط المقال</label>
+                      <input type="text" id="blog-slug" placeholder="أدخل رابط المقال" class="form-control" required>
+                      <div id="blog-sluglHelp" class="form-text">اكتب رابط المقال بشكل مختصر</div>
+                      <div class="invalid-feedback">يرجى كتابة رابط المقال.</div>
+                      <div class="valid-feedback">المدخلات صحيحة</div>
+                    </div>
+                  </div>
+
+                  <div class="row mt-3">
+                    <div class="col-md-6">
+                      <label for="bolg-name" class="form-label">التصنيفات</label>
+                      <select class="form-select" aria-label="Default select example">
+                        <option selected disabled>اختر التصنيف</option>
+                        <option value="1">عام</option>
+                        <option value="2">تقني</option>
+                      </select>
+                      <div id="blog-classHelp" class="form-text">اختر تصنيف المقال</div>
+                      <div class="invalid-feedback">يرجى اختيار تصنيف المقال.</div>
+                      <div class="valid-feedback">المدخلات صحيحة</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="blog-tag" class="form-label">التاغات -الكلمات المفتاحية-</label>
+                      <select class="js-example-basic-multiple form-control" multiple="multiple" name="states[]">
+                        <option value="WY">ستارة_هوائية</option>
+                        <option value="WY">ستارة_هوائية_تجارية</option>
+                        <option value="WY">ستارة _هوائية صناعية</option>
+                        <option value="WY">تنقية_الهواء</option>
+                      </select>
+
+                      <div id="blog-taglHelp" class="form-text">اكتب الكلمة ثم اضغط على ايقونة Enter</div>
+                      <div class="invalid-feedback">يرجى كتابة رابط المقال.</div>
+                      <div class="valid-feedback">المدخلات صحيحة</div>
+                    </div>
+                  </div>
+
+                  <div class="row mt-3">
+                    <div class="col-md-6">
+                      <label for="bolg-thmbnail" class="form-label">تحميل صورة المصغّرة للمقال</label>
+                      <input type="file" class="form-control" id="blog-thumbnail" required accept="image/*">
+                      <div id="blog-thumbnailHelp" class="form-text">الصيغ المقبولة : jpeg,png,webp</div>
+                      <div class="invalid-feedback">يرجى اختيار صورة المقال.</div>
+                      <div class="valid-feedback">المدخلات صحيحة</div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="blog-banner" class="form-label">تحميل صورة البنر للمقال</label>
+                      <input type="file" class="form-control" id="blog-banner" required accept="image/*">
+                      <div id="blog-bannerlHelp" class="form-text">الصيغ المقبولة : jpeg,png,webp</div>
+                      <div class="invalid-feedback">يرجى اختيار صورة البنر المقال.</div>
+                      <div class="valid-feedback">المدخلات صحيحة</div>
+                    </div>
+                  </div>
+                  <div class="blog-desc mt-3">
+                    <textarea name="editor" id="editor" class="form-control">
+
+                    </textarea>
+                  </div>
+                  <div class="mt-3 d-flex gap-2">
+
+                    <button type="button" class="btn btn-outline-primary" id="publishBtn">
+                      <i class="fa-solid fa-paper-plane"></i>
+                      نشر المقال
+                    </button>
+
+                    <a href="blog.html">
+                      <button type="button" onclick="history.back()" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        إغلاق
+                      </button>
+                    </a>
+
+                  </div>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+    <div id="publishToast" class="toast text-bg-success border-0 fade hide" role="alert">
+
+      <div class="d-flex">
+
+        <div class="toast-body">
+          <i class="fa-solid fa-circle-check"></i>
+          تم نشر المقال بنجاح
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end header -->
+  <!-- main-wrapper -->
+  <!-- End Adding New Blog -->
+  <!-- Start Adding Users-Online -->
+  <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="users-online"
+    aria-labelledby="offcanvasScrollingLabel">
+    <div class="offcanvas-header text-white">
+      <h5 class="offcanvas-title " style="color: black;" id="login">المستخدمين المتصلين
+
+      </h5>
+      <button type="button" class="btn-close " style="background-color: white;" data-bs-dismiss="offcanvas"
+        aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+
+      <!-- 1 -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">3</span>
+            <img src="https://i.pravatar.cc/100?img=11" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">أحمد سامر</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=32" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">آلا العمر</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">1</span>
+            <img src="https://i.pravatar.cc/100?img=5" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">هدى مندو</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+
+      <!-- 4 (صورة نسائية) -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=47" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">سارة محمود</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Adding Users Online -->
+  <!-- import fckeditor from 'ckeditor5-build-classic'; -->
+  <script type="importmap">
+    {
+        "imports": {
+            "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.js",
+            "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.3.1/"
+        }
+    }
+  </script>
+  <script type="module">
+    import {
+      ClassicEditor,
+      Essentials,
+      Bold,
+      Italic,
+      Underline,
+      Strikethrough,
+      Subscript,
+      Superscript,
+      Font,
+      Paragraph,
+      CodeBlock,
+      Link,
+      List,
+      Image,
+      ImageToolbar,
+      ImageCaption,
+      ImageStyle,
+      ImageResize,
+      Table,
+      TableToolbar,
+      MediaEmbed,
+      BlockQuote,
+      Alignment,
+      Highlight,
+      RemoveFormat,
+      Heading,
+      TodoList,
+      Indent,
+      IndentBlock
+    } from 'ckeditor5';
+
+    ClassicEditor.create(document.querySelector('#editor'),
+      {
+        plugins: [
+          Essentials, Bold, Italic, Underline, Strikethrough, Subscript, Superscript, Font, Paragraph, CodeBlock,
+          Link, List, Image, ImageToolbar, ImageCaption, ImageStyle, ImageResize, Table, TableToolbar,
+          MediaEmbed, BlockQuote, Alignment, Highlight, RemoveFormat, Heading, TodoList, Indent, IndentBlock
+        ],
+        toolbar: {
+          items: [
+            'undo', 'redo',
+            '|',
+            'heading',
+            '|',
+            'fontfamily', 'fontsize', 'fontColor', 'fontBackgroundColor',
+            '|',
+            'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', 'code',
+            '|',
+            'link', 'uploadImage', 'blockQuote', 'codeBlock',
+            '|',
+            'alignment',
+            '|',
+            'bulletedList', 'numberedList', 'todoList', 'outdent', 'indent',
+            '|',
+            'insertTable', 'mediaEmbed',
+            '|',
+            'highlight', 'removeFormat'
+          ],
+          shouldNotGroupWhenFull: true
+        },
+        image: {
+          toolbar: [
+            'imageTextAlternative', 'toggleImageCaption', 'imageStyle:inline', 'imageStyle:block', 'imageStyle:side', 'linkImage'
+          ]
+        },
+        table: {
+          contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties']
+        },
+        language: {
+          language: 'ar',
+          languageDirection: 'rtl'
+        }
+      })
+      .then(editor => {
+        console.log('Editor was initialized', editor);
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  </script>
+  <!-- // publish new blog -->
+  <script>
+    document.getElementById("publishBtn").addEventListener("click", function (e) {
+
+      e.preventDefault();
+
+      let toastElement = document.getElementById("publishToast");
+
+      let toast = new bootstrap.Toast(toastElement, {
+        delay: 1000
+      });
+
+      toast.show();
+
+    });
+  </script>
+  <!-- DataTables JS -->
+  <script src="assets/DataTables/datatables.js"></script>
+  <!-- apexchart -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="assets/js/charts.js"></script>
+  <!-- bootstrap JS -->
+  <script src="/assets/js/bootstrap.js"></script>
+  <!-- select2 js -->
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js">
+  </script>
+  <!-- ckeditor js -->
+  <!-- <script src="https://cdn.ckeditor.com/ckeditor5/48.2.0/ckeditor5.umd.js"></script>
+  <script type="module">
+    import {
+      ClassicEditor,
+      Essentials,
+      Bold,
+      Italic,
+      Underline,
+      Strikethrough,
+      Subscript,
+      Superscript,
+      Font,
+      Paragraph,
+      CodeBlock,
+      Link,
+      List,
+      Image,
+      ImageToolbar,
+      ImageCaption,
+      ImageStyle,
+      ImageResize,
+      Table,
+      TableToolbar,
+      MediaEmbed,
+      BlockQuote,
+      Alignment,
+      Highlight,
+      RemoveFormat,
+      Heading,
+      TodoList,
+      Indent,
+      IndentBlock
+    } from 'ckeditor5';
+
+    ClassicEditor.create(document.querySelector('#editor'),
+      {
+        plugins: [
+          Essentials, Bold, Italic, Underline, Strikethrough, Subscript, Superscript, Font, Paragraph, CodeBlock,
+          Link, List, Image, ImageToolbar, ImageCaption, ImageStyle, ImageResize, Table, TableToolbar,
+          MediaEmbed, BlockQuote, Alignment, Highlight, RemoveFormat, Heading, TodoList, Indent, IndentBlock
+        ],
+        toolbar: {
+          items: [
+            'undo', 'redo',
+            '|',
+            'heading',
+            '|',
+            'fontfamily', 'fontsize', 'fontColor', 'fontBackgroundColor',
+            '|',
+            'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', 'code',
+            '|',
+            'link', 'uploadImage', 'blockQuote', 'codeBlock',
+            '|',
+            'alignment',
+            '|',
+            'bulletedList', 'numberedList', 'todoList', 'outdent', 'indent',
+            '|',
+            'insertTable', 'mediaEmbed',
+            '|',
+            'highlight', 'removeFormat'
+          ],
+          shouldNotGroupWhenFull: true
+        },
+        image: {
+          toolbar: [
+            'imageTextAlternative', 'toggleImageCaption', 'imageStyle:inline', 'imageStyle:block', 'imageStyle:side', 'linkImage'
+          ]
+        },
+        table: {
+          contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties']
+        },
+        language: {
+          language: 'ar',
+          languageDirection: 'rtl'
+        }
+      })
+      .then(editor => {
+        console.log('Editor was initialized', editor);
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  </script> -->
+  <!-- script js  -->
+  <script src="/assets/js/script.js"></script>
+  <!-- components -->
+  <script src="assets/js/components.js"></script>
+</body>
+
+</html>

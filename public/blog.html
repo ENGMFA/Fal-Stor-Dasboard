@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | المدونة</title>
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="assets/DataTables/datatables.min.css">
+  <!-- fontawesome CSS -->
+  <link rel="stylesheet" href="/assets/css/all.min.css">
+  <!-- bootstrap CSS -->
+  <link rel="stylesheet" href="/assets/css/bootstrap.css">
+  <!-- custom CSS -->
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <!-- dashboard CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <!-- components -->
+  <script src="assets/js/components.js" defer></script>
+
+</head>
+
+<body>
+  <div id="loader" class="loader"></div>
+  <!-- main-wrapper -->
+  <div class="main-wrapper">
+    <!-- start header -->
+    <nav class="fixed-top">
+      <header class="header d-flex align-items-center justify-content-between py-2 px-3">
+
+
+        <div class="right-header d-flex justify-content-between align-items-center gap-3 text-nowrap">
+          <div class="logo d-none d-md-block">
+            <a href="index.html">
+              <img src="/assets/img/Logo/FAL-2.png" alt="logo">
+            </a>
+            <span class="das-name">لوحــة تحـكم بالمتجر</span>
+          </div>
+          <div class="px-3">
+            <a href="#"><i class="fa-solid fa-chart-bar" id="sidebar-toggle"></i></a>
+          </div>
+
+          <form action="" class="header-search d-none d-md-block">
+            <input type="text" placeholder="ابحث باسم المنتج مثل ستارة" class="form-control">
+            <!-- <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button> -->
+          </form>
+        </div>
+
+
+
+
+        <div class="left-header d-flex align-items-center gap-3 px-3">
+          <div class="icons fs-4 d-flex gap-3">
+            <a href="#" class="position-relative comment"><i class="fa-regular fa-comment"></i></a>
+            <a href="#" class="position-relative envelope"><i class="fa-regular fa-envelope"></i></a>
+            <a href="#" class="position-relative bell"><i class="fa-regular fa-bell"></i></a>
+            <a href="#" class="position-relative heart"><i class="fa-regular fa-heart"></i></a>
+          </div>
+
+          <div class="avatar">
+            <img class="img-fluid" src="/assets/img/avatar (2).png" alt="avatar">
+          </div>
+          <a href="#users-online" data-bs-toggle="offcanvas"><i class="fa-solid fa-bars-staggered"></i></a>
+        </div>
+      </header>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+      <div class="profile d-flex flex-column align-items-center text-center ">
+        <img class="mt-3" width="90" src="/assets/img/avatar (2).png" alt="avatar">
+        <h3 id="admin-name">محمد علي</h3>
+        <span id="admin-role">مدير المتجر</span>
+      </div>
+
+      <ul class="ul-sidebar gap-2 d-inline-flex flex-column mt-4">
+        <li class="active"><a href="index.html"><i class="fa-solid fa-house-user fs-5 me-3"></i>الصفحة الرئيسية</a></li>
+        <li><a href="products.html"><i class="fa-solid fa-box fs-5 me-3"></i>المنتجـات</a></li>
+        <li><a href="blog.html"><i class="fa-solid fa-blog fs-5 me-3"></i>المــدونة</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-chart-line fs-5 me-3"></i>التقــاريــر</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-cog fs-5 me-3"></i>الإعــدادات</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-users fs-5 me-3"></i>المستخدمون</a></li>
+        <li><a href="coming-soon.html"><i class="fa-solid fa-picture-in-picture fs-5 me-3"></i>الصور</a></li>
+
+
+
+
+      </ul>
+
+    </div>
+    <div class="content p-3" id="content">
+      <div class="inner-content">
+        <div class="container-fluid">
+          <h3 class="my-2">المدونة</h3>
+          <div class="row">
+            <div class="col">
+
+              <div class="card card-products shadow-sm border-0 p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="mb-0 fw-bold text-secondary">قائمة المقالات</h5>
+
+                  <!-- Button trigger modal -->
+                  <a href="add-post.html" type="button" class="btn btn-primary px-4 add-btn">
+                    <i class="fa fa-solid fa-box-archive"></i> إضافة مقال
+                  </a>
+                  <!-- Button trigger modal -->
+                </div>
+
+                <div class="table-responsive d-md-block">
+                  <table id="example" class="table table-hover align-middle text-center border display">
+                    <thead>
+                      <tr class="table-secondary text-center">
+                        <th scope="col" style="width: 5%; text-align: center;">#</th>
+                        <th scope="col" style="width: 40%;text-align: center;">اسم المقال</th>
+                        <th scope="col" style="width: 40%;text-align: center;">الاسم اللطيف</th>
+                        <th scope="col" style="width: 15%;text-align: center;">تاريخ</th>
+                        <th scope="col" style="width: 2%; text-align: center;">التصنيف</th>
+                        <th scope="col" style="width: 10%;text-align: center;">الصورة</th>
+                        <th scope="col" style="width: 25%;text-align: center;">الحالة</th>
+                        <th scope="col" style="width: 20%;text-align: center;">العمليات</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">1</th>
+                        <td class="fw-bold">أهمية الستائر الهوائية لطرد الذباب والحشرات</td>
+
+                        <td class="text-start text-muted small">أهمية الستائر الهوائية لطرد الذباب والحشرات</td>
+                        <td class="fw-bold">28 أكتوبر 2025</td>
+                        <td><span class="badge bg-info text-dark">عام</span></td>
+                        <td>
+                          <img src="assets/img/Industrial.jpg" class="img-thumbnail img-hover" width="90px"
+                            alt="Industrial Air Curtain">
+                        </td>
+                        <td class="text-center">
+                          <div style="width: 10px; height: 10px;" class="spinner-grow text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <span>تم النشر</span>
+                        </td>
+                        <td>
+                          <div class="d-flex justify-content-center gap-1">
+                            <a href="#view-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-success btn-sm px-2">عرض</a>
+                            <a href="#edit-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-warning btn-sm px-2">تعديل</a>
+                            <a href="#delete-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-danger btn-sm px-2">حذف</a>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">2</th>
+                        <td class="fw-bold">هل تمنع الستائر الهوائية دخول الهواء الساخن؟</td>
+                        <td class="text-start text-muted small">هل تمنع الستائر الهوائية دخول الهواء الساخن؟</td>
+                        <td class="fw-bold">28 أكتوبر 2025</td>
+                        <td><span class="badge bg-info text-dark">عام</span></td>
+                        <td><img src="assets/img/Industrial.jpg" class="img-thumbnail img-hover" width="90px"
+                            alt="Industrial Air Curtain">
+                        </td>
+                        <td class="text-center">
+                          <div style="width: 10px; height: 10px;" class="spinner-grow text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <span>تم النشر</span>
+                        </td>
+                        <td>
+                          <div class="d-flex justify-content-center gap-1">
+                            <a href="#view-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-success btn-sm px-2">عرض</a>
+                            <a href="#edit-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-warning btn-sm px-2">تعديل</a>
+                            <a href="#delete-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-danger btn-sm px-2">حذف</a>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">3</th>
+                        <td class="fw-bold">ما هو متوسط ​​العمر المتوقع للستارة الهوائية؟</td>
+                        <td class="text-start text-muted small">ما هو متوسط ​​العمر المتوقع للستارة الهوائية؟</td>
+                        <td class="fw-bold">16 سبتمبر 2025</td>
+                        <td><span class="badge bg-info text-dark">عام</span></td>
+                        <td><img src="assets/img/Industrial.jpg" class="img-thumbnail img-hover" width="90px"
+                            alt="Industrial Air Curtain">
+                        </td>
+                        <td class="text-center">
+                          <div style="width: 10px; height: 10px;" class="spinner-grow text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <span>تم النشر</span>
+                        </td>
+                        <td>
+                          <div class="d-flex justify-content-center gap-1">
+                            <a href="#view-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-success btn-sm px-2">عرض</a>
+                            <a href="#edit-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-warning btn-sm px-2">تعديل</a>
+                            <a href="#delete-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-danger btn-sm px-2">حذف</a>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">4</th>
+                        <td class="fw-bold">ما مدى فعالية الستائر الهوائية للأنشطة التجارية في السعودية؟</td>
+                        <td class="text-start text-muted small">ما مدى فعالية الستائر الهوائية للأنشطة التجارية في
+                          السعودية؟</td>
+                        <td class="fw-bold">16 سبتمبر 2025</td>
+                        <td><span class="badge bg-success">تقني</span></td>
+
+                        <td><img src="assets/img/SS-1.webp" class="img-thumbnail img-hover" width="90px"
+                            alt="Industrial Air Curtain">
+                        </td>
+                        <td class="text-center">
+                          <div style="width: 10px; height: 10px;" class="spinner-grow text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <span>تم النشر</span>
+                        </td>
+                        <td>
+                          <div class="d-flex justify-content-center gap-1">
+                            <a href="#view-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-success btn-sm px-2">عرض</a>
+                            <a href="#edit-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-warning btn-sm px-2">تعديل</a>
+                            <a href="#delete-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-danger btn-sm px-2">حذف</a>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">5</th>
+                        <td class="fw-bold">كيفية استكشاف أخطاء ستارة الهواء وإصلاحها؟</td>
+                        <td class="text-start text-muted small">كيفية استكشاف أخطاء ستارة الهواء وإصلاحها؟</td>
+                        <td class="fw-bold">15 سبتمبر 2025</td>
+                        <td><span class="badge bg-success">تقني</span></td>
+                        <td><img src="assets/img/Drive thru Series.png" class="img-thumbnail img-hover" width="90px"
+                            alt="Industrial Air Curtain">
+                        </td>
+                        <td class="text-center">
+                          <div style="width: 10px; height: 10px;" class="spinner-grow text-warning" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <span>للمراجعة</span>
+                        </td>
+                        <td>
+                          <div class="d-flex justify-content-center gap-1">
+                            <a href="#view-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-success btn-sm px-2">عرض</a>
+                            <a href="#edit-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-warning btn-sm px-2">تعديل</a>
+                            <a href="#delete-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-danger btn-sm px-2">حذف</a>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <th scope="row">6</th>
+                        <td class="fw-bold">أين تجد أفضل ستائر الهواء في الطائف وتبوك لمكان عملك؟</td>
+                        <td class="text-start text-muted small">أين تجد أفضل ستائر الهواء في الطائف وتبوك لمكان عملك؟
+                        </td>
+                        <td class="fw-bold">15 سبتمبر 2025</td>
+                        <td><span class="badge bg-success">تقني</span></td>
+                        <td><img src="assets/img/Ceiling-2.png" class="img-thumbnail img-hover" width="90px"
+                            alt="Industrial Air Curtain">
+                        </td>
+                        <td class="text-center">
+                          <div style="width: 10px; height: 10px;" class="spinner-grow text-danger" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <span>مسودة</span>
+                        </td>
+                        <td>
+                          <div class="d-flex justify-content-center gap-1">
+                            <a href="#view-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-success btn-sm px-2">عرض</a>
+                            <a href="#edit-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-warning btn-sm px-2">تعديل</a>
+                            <a href="#delete-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-danger btn-sm px-2">حذف</a>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">7</th>
+                        <td class="fw-bold">أفضل 7 أنواع من ستائر الهواء في المدينة المنورة لعام 2025</td>
+                        <td class="text-start text-muted small">أفضل 7 أنواع من ستائر الهواء في المدينة المنورة لعام
+                          2025</td>
+                        <td class="fw-bold">15 سبتمبر 2025</td>
+                        <td><span class="badge bg-success">تقني</span></td>
+                        <td><img src="assets/img/Basic.png" class="img-thumbnail img-hover" width="90px"
+                            alt="Industrial Air Curtain">
+                        </td>
+                        <td class="text-center">
+                          <div style="width: 10px; height: 10px;" class="spinner-grow text-danger" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <span>مسودة</span>
+                        </td>
+                        <td>
+                          <div class="d-flex justify-content-center gap-1">
+                            <a href="#view-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-success btn-sm px-2">عرض</a>
+                            <a href="#edit-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-warning btn-sm px-2">تعديل</a>
+                            <a href="#delete-blog" data-bs-toggle="modal"
+                              class="btn btn-outline-danger btn-sm px-2">حذف</a>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <!-- mobile view -->
+
+                <div class="d-none">
+
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#1</span>
+                      <span class="badge bg-info text-dark">صناعية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة صناعية</h6>
+                    <p class="text-muted small mb-3">فال ستارة هواء صناعية Industrial - تغطي حتى ارتفاع 8 متر - أبيض</p>
+                    <img src="assets/img/Industrial.jpg" class="img-thumbnail img-hover-2" alt="Industrial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#2</span>
+                      <span class="badge bg-info text-dark">صناعية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة صناعية</h6>
+                    <p class="text-muted small mb-3">فال ستارة هواء صناعية Industrial - تغطي حتى ارتفاع 9 متر - أبيض</p>
+                    <img src="assets/img/Industrial.jpg" class="img-thumbnail img-hover-2" alt="Industrial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#3</span>
+                      <span class="badge bg-info text-dark">صناعية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة صناعية</h6>
+                    <p class="text-muted small mb-3">فال ستارة هواء صناعية Industrial - تغطي حتى ارتفاع 10 متر - أبيض
+                    </p>
+                    <img src="assets/img/Industrial.jpg" class="img-thumbnail img-hover-2" alt="Industrial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#4</span>
+                      <span class="badge bg-success text-dark">تجارية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة هوائية SS</h6>
+                    <p class="text-muted small mb-3">فال ستارة هوائية SS للمولات والمحلات المفتوحة - حتى ارتفاع 5.5 متر
+                      - أبيض</p>
+                    <img src="assets/img/SS-1.webp" class="img-thumbnail img-hover-2" alt="Commercial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#5</span>
+                      <span class="badge bg-success text-dark">تجارية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة هوائية Drive-Thru</h6>
+                    <p class="text-muted small mb-3">فال ستارة هوائية Drive-Thru لنافذة خدمة السيارات - 60 سم - أبي</p>
+                    <img src="assets/img/Drive thru Series.png" class="img-thumbnail img-hover-2"
+                      alt="Commercial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#6</span>
+                      <span class="badge bg-success text-dark">تجارية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة هوائية Compact</h6>
+                    <p class="text-muted small mb-3">فال ستارة هوائية Compact - تغطي حتى ارتفاع 3 متر - أبيض</p>
+                    <img src="assets/img/Compact (5).jpeg" class="img-thumbnail img-hover-2"
+                      alt="Commercial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#7</span>
+                      <span class="badge bg-success text-dark">تجارية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة هوائية Ceiling</h6>
+                    <p class="text-muted small mb-3">فال ستارة هوائية Ceiling - تغطي حتى ارتفاع 4 متر - أبيض.</p>
+                    <img src="assets/img/Ceiling-2.png" class="img-thumbnail img-hover-2" alt="Commercial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+                  <div class="card mb-3 p-3 border shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-primary">#8</span>
+                      <span class="badge bg-success text-dark">تجارية</span>
+                    </div>
+                    <h6 class="fw-bold mb-1">ستارة هوائية Basic</h6>
+                    <p class="text-muted small mb-3">فال ستارة هوائية Basic - تغطي حتى ارتفاع 3.5 متر- أبيض</p>
+                    <img src="assets/img/Basic.png" class="img-thumbnail img-hover-2" alt="Commercial Air Curtain">
+
+                    <hr class="my-2">
+
+                    <div class="d-flex justify-content-around gap-2 mt-2">
+                      <a href="#" class="btn btn-outline-success btn-sm w-100">عرض</a>
+                      <a href="#" class="btn btn-outline-warning btn-sm w-100">تعديل</a>
+                      <a href="#" class="btn btn-outline-danger btn-sm w-100">حذف</a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end header -->
+  <!-- main-wrapper -->
+
+  <!-- Start Edit Blog -->
+  <div class="modal fade" id="edit-blog" tabindex="-1" aria-labelledby="blog-ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="blog-ModalLabel">
+            تعديل بيانات منتج
+            <span><i class="fa fa-solid fa-box-archive"></i></span>
+          </h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-blog">
+
+            <form class="needs-validation" novalidate>
+              <div class="row">
+                <div class="mb-3 col">
+                  <label for="blog-name" class="form-label">اسم المقال</label>
+                  <input type="text" class="form-control" id="blog-name" aria-describedby="blogtlHelp"
+                    value="ستارة صناعية" required>
+                  <div id="blog-Help" class="form-text">اكتب اسم المقال بشكل مختصر</div>
+                  <div class="invalid-feedback">يرجى كتابة اسم المقال.</div>
+                  <div class="valid-feedback">المدخلات صحيحة</div>
+                </div>
+                <div class="mb-3 col">
+                  <label for="blog-desc-1" class="form-label">وصف المقال</label>
+                  <textarea class="form-control" cols="4" name="" id="blog-desc-1" value=""
+                    required>فال ستارة هواء صناعية Industrial - تغطي حتى ارتفاع 8 متر - أبيض</textarea>
+                  <div id="blog-desct-1lHelp" class="form-text">اكتب وصف المقال بما لا يزيد عن 300 محرف </div>
+                  <div class="invalid-feedback">يرجى كتابة وصف المقال.</div>
+                  <div class="valid-feedback">المدخلات صحيحة</div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="mb-3 col">
+                  <label for="blog-category" class="form-label">التصنيفات</label>
+                  <select name="" id="blog-name-1" class="form-select" required>
+                    <option value="" disabled>اختر التصنيف</option>
+                    <option value="industrial" selected>عام</option>
+                    <option value="commercial">تقني</option>
+                  </select>
+                  <div class="invalid-feedback">يرجى اختيار التصنيف.</div>
+                  <div class="valid-feedback">المدخلات صحيحة</div>
+                </div>
+                <div class="mb-3 col">
+                  <label for="blog-state" class="form-label">الحالة</label>
+                  <select name="" id="blog-state" class="form-select" required>
+                    <option value="" disabled>اختر الحالة</option>
+                    <option value="Availabale" selected>تم النشر</option>
+                    <option value="Unavailable">مسودة</option>
+                    <option value="finished-soon">للمراجعة</option>
+                  </select>
+                  <div class="invalid-feedback">يرجى اختيار حالة المقال.</div>
+                  <div class="valid-feedback">المدخلات صحيحة</div>
+                </div>
+              </div>
+
+              <div class="mb-3 col">
+                <label for="blog-img-1" class="form-label">تحميل صورة المقال</label>
+                <input type="file" class="form-control" id="blog-img-1" required accept="image/*">
+                <div class="invalid-feedback">يرجى رفع صورة للمقال.</div>
+                <div class="valid-feedback">المدخلات صحيحة</div>
+              </div>
+
+              <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">إلغاء</button>
+                <button type="submit" class="btn btn-primary">حفظ وإغلاق</button>
+              </div>
+
+            </form>
+            <div id="success-alert-1" class="alert alert-success d-none" role="alert">
+              تم حفظ معلومات المنتج بنجاح!
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- End Edit Blog -->
+  <!-- delete-Modal -->
+  <div class="modal fade" id="delete-blog" tabindex="-1" aria-labelledby="delete-blogModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="delete-blogModalLabel">
+            حذف مقال
+            <span><i class="fa fa-solid fa-box-archive"></i></span>
+          </h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-blog">
+
+            <form class="needs-validation" novalidate>
+
+              <div class="mb-3 col alert alert-danger">
+                هل أنت متأكد من حذف المقال؟
+              </div>
+
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="submit" class="btn btn-outline-danger">حفظ وإغلاق</button>
+              </div>
+
+            </form>
+            <div id="success-alert-2" class="alert alert-success d-none" role="alert">
+              تم حذف المقال بنجاح!
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- End Delete Products -->
+  <!-- Start Adding Users-Online -->
+  <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="users-online"
+    aria-labelledby="offcanvasScrollingLabel">
+    <div class="offcanvas-header text-white">
+      <h5 class="offcanvas-title " style="color: black;" id="login">المستخدمين المتصلين
+
+      </h5>
+      <button type="button" class="btn-close " style="background-color: white;" data-bs-dismiss="offcanvas"
+        aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+
+      <!-- 1 -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">3</span>
+            <img src="https://i.pravatar.cc/100?img=11" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">أحمد سامر</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=32" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">آلا العمر</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">1</span>
+            <img src="https://i.pravatar.cc/100?img=5" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">هدى مندو</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+
+      <!-- 4 (صورة نسائية) -->
+      <div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=47" width="45">
+          </div>
+          <div class="user-info">
+            <h6 class="mb-0">سارة محمود</h6>
+          </div>
+        </div>
+        <div class="icons fs-6 d-flex gap-3">
+          <i class="fa-solid fa-phone"></i>
+          <i class="fa-solid fa-envelope"></i>
+          <i class="fa-solid fa-comment-dots"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Adding Users Online -->
+  <script>
+    (() => {
+      'use strict'
+
+      const form = document.querySelector('.needs-validation')
+      const successAlert = document.getElementById('success-alert')
+      const successAlert1 = document.getElementById('success-alert-1')
+      const successAlert2 = document.getElementById('success-alert-2')
+
+      // تأكد من كتابة معرف المودل الخاص بك هنا (افترضنا أن اسمه blogModal)
+      const modalElement = document.getElementById('blogModal')
+      const modalElement1 = document.getElementById('edit-blog')
+      const modalElement2 = document.getElementById('delete-blog')
+
+      if (form) {
+        form.addEventListener('submit', event => {
+          event.preventDefault()
+          event.stopPropagation()
+
+          if (!form.checkValidity()) {
+            form.classList.add('was-validated')
+          } else {
+            form.classList.add('was-validated')
+
+            // 1. إظهار رسالة النجاح
+            if (successAlert) {
+              successAlert.classList.remove('d-none')
+
+              // 2. إخفاء الرسالة تلقائياً بعد 2 ثوانٍ (2000 ميللي ثانية)
+              setTimeout(() => {
+                successAlert.classList.add('d-none')
+              }, 2000)
+            }
+
+            // (اختياري) تفريغ الحقول وإعادة شكل الفورم للوضع الافتراضي بعد النجاح
+            form.reset()
+            form.classList.remove('was-validated')
+          }
+        }, false)
+      }
+
+      // 3. تفريغ وإعادة ضبط المودل بالكامل عند إغلاقه (سواء بالـ X أو زر الإغلاق)
+      if (modalElement) {
+        modalElement.addEventListener('hidden.bs.modal', () => {
+          // تفريغ نصوص الإدخال
+          if (form) {
+            form.reset()
+            form.classList.remove('was-validated')
+          }
+          // إخفاء رسالة النجاح حتى لا تظهر المرة القادمة
+          if (successAlert) {
+            successAlert.classList.add('d-none')
+          }
+        })
+      }
+    })()
+  </script>
+  <script>
+      (() => {
+        'use strict'
+
+        // ==========================================
+        // 1. منطق مودل التعديل (edit-blog)
+        // ==========================================
+        const editModal = document.getElementById('edit-blog')
+        const editForm = editModal ? editModal.querySelector('.needs-validation') : null
+        const editAlert = document.getElementById('success-alert-1')
+
+        if (editForm) {
+          editForm.addEventListener('submit', event => {
+            event.preventDefault()
+            event.stopPropagation()
+
+            if (!editForm.checkValidity()) {
+              editForm.classList.add('was-validated')
+            } else {
+              editForm.classList.add('was-validated')
+
+              if (editAlert) {
+                editAlert.classList.remove('d-none')
+
+                // إخفاء الرسالة وإغلاق المودل بعد 1 ثوانٍ
+                setTimeout(() => {
+                  editAlert.classList.add('d-none')
+
+                  // كود إغلاق مودل التعديل تلقائياً
+                  const modalInstance = bootstrap.Modal.getInstance(editModal)
+                  if (modalInstance) {
+                    modalInstance.hide()
+                  }
+                }, 1000)
+              }
+            }
+          }, false)
+        }
+
+        // تصفير مودل التعديل عند الإغلاق
+        if (editModal) {
+          editModal.addEventListener('hidden.bs.modal', () => {
+            if (editForm) {
+              editForm.classList.remove('was-validated')
+            }
+            if (editAlert) {
+              editAlert.classList.add('d-none')
+            }
+          })
+        }
+
+        // ==========================================
+        // 2. منطق مودل الحذف (delete-blog)
+        // ==========================================
+        const deleteModal = document.getElementById('delete-blog')
+        const deleteForm = deleteModal ? deleteModal.querySelector('.needs-validation') : null
+        const deleteAlert = document.getElementById('success-alert-2')
+
+        if (deleteForm) {
+          deleteForm.addEventListener('submit', event => {
+            event.preventDefault()
+            event.stopPropagation()
+
+            if (deleteAlert) {
+              deleteAlert.classList.remove('d-none')
+
+              // إخفاء الرسالة وإغلاق المودل بعد 1 ثوانٍ
+              setTimeout(() => {
+                deleteAlert.classList.add('d-none')
+
+                // كود إغلاق مودل الحذف تلقائياً
+                const modalInstance = bootstrap.Modal.getInstance(deleteModal)
+                if (modalInstance) {
+                  modalInstance.hide()
+                }
+              }, 1000)
+            }
+          }, false)
+        }
+
+        // تصفير مودل الحذف عند الإغلاق
+        if (deleteModal) {
+          deleteModal.addEventListener('hidden.bs.modal', () => {
+            if (deleteAlert) {
+              deleteAlert.classList.add('d-none')
+            }
+          })
+        }
+
+      })()
+  </script>
+  <!-- import fckeditor from 'ckeditor5-build-classic'; -->
+  <script type="importmap">
+    {
+        "imports": {
+            "ckeditor5": "https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.js",
+            "ckeditor5/": "https://cdn.ckeditor.com/ckeditor5/43.3.1/"
+        }
+    }
+  </script>
+  <script type="module">
+    import {
+      ClassicEditor,
+      Essentials,
+      Bold,
+      Italic,
+      Underline,
+      Strikethrough,
+      Subscript,
+      Superscript,
+      Font,
+      Paragraph,
+      CodeBlock,
+      Link,
+      List,
+      Image,
+      ImageToolbar,
+      ImageCaption,
+      ImageStyle,
+      ImageResize,
+      Table,
+      TableToolbar,
+      MediaEmbed,
+      BlockQuote,
+      Alignment,
+      Highlight,
+      RemoveFormat,
+      Heading,
+      TodoList,
+      Indent,
+      IndentBlock
+    } from 'ckeditor5';
+
+    ClassicEditor.create(document.querySelector('#editor'),
+      {
+        plugins: [
+          Essentials, Bold, Italic, Underline, Strikethrough, Subscript, Superscript, Font, Paragraph, CodeBlock,
+          Link, List, Image, ImageToolbar, ImageCaption, ImageStyle, ImageResize, Table, TableToolbar,
+          MediaEmbed, BlockQuote, Alignment, Highlight, RemoveFormat, Heading, TodoList, Indent, IndentBlock
+        ],
+        toolbar: {
+          items: [
+            'undo', 'redo',
+            '|',
+            'heading',
+            '|',
+            'fontfamily', 'fontsize', 'fontColor', 'fontBackgroundColor',
+            '|',
+            'bold', 'italic', 'underline', 'strikethrough', 'subscript', 'superscript', 'code',
+            '|',
+            'link', 'uploadImage', 'blockQuote', 'codeBlock',
+            '|',
+            'alignment',
+            '|',
+            'bulletedList', 'numberedList', 'todoList', 'outdent', 'indent',
+            '|',
+            'insertTable', 'mediaEmbed',
+            '|',
+            'highlight', 'removeFormat'
+          ],
+          shouldNotGroupWhenFull: true
+        },
+        image: {
+          toolbar: [
+            'imageTextAlternative', 'toggleImageCaption', 'imageStyle:inline', 'imageStyle:block', 'imageStyle:side', 'linkImage'
+          ]
+        },
+        table: {
+          contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties']
+        },
+        language: {
+          language: 'ar',
+          languageDirection: 'rtl'
+        }
+      })
+      .then(editor => {
+        console.log('Editor was initialized', editor);
+      })
+      .catch(error => {
+        console.error(error);
+      });
+  </script>
+  <!-- DataTables JS -->
+  <script src="assets/DataTables/datatables.js"></script>
+  <!-- apexchart -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="assets/js/charts.js"></script>
+  <!-- bootstrap JS -->
+  <script src="/assets/js/bootstrap.js"></script>
+  <!-- script js  -->
+  <script src="/assets/js/script.js"></script>
+
+</body>
+
+</html>
